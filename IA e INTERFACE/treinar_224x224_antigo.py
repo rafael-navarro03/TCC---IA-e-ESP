@@ -49,7 +49,7 @@ from torchvision.models import (
 # PARAMETROS DO EXPERIMENTO
 # ============================================================
 
-SEMENTE = 40
+SEMENTE = 41
 
 EPOCAS_CABECALHO = 15
 EPOCAS_AJUSTE = 50
@@ -98,7 +98,7 @@ DESVIO = [
     0.225,
 ]
 
-TAMANHO_ENTRADA = 224
+TAMANHO_ENTRADA = 320
 TAMANHO_COLETA = (320, 320)
 
 FOTOS_POR_FACE = 4

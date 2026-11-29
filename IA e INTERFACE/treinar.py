@@ -43,7 +43,7 @@ from torchvision.models import EfficientNet_B0_Weights, efficientnet_b0
 
 SEMENTE = 41
 # Marcador documental do experimento (nao altera o treinamento).
-EXPERIMENTO_REFERENCIA = "treino_12"
+EXPERIMENTO_REFERENCIA = "treino_18"
 TAMANHO_ENTRADA = 320                # Antes: 224; arquivos reais: 320x320
 TAMANHO_COLETA = (320, 320)
 FOTOS_POR_FACE = 4
@@ -187,13 +187,15 @@ def divisao_pecas(pecas):
     RELATORIOS.mkdir(parents=True, exist_ok=True)
     mapa = {p["id"]: p for p in pecas}
     assinatura = hashlib.sha256("\n".join(sorted(mapa)).encode("utf-8")).hexdigest()[:12]
-    manifesto = RELATORIOS / f"divisao_{assinatura}.json"
+
+    # manifesto = RELATORIOS / f"divisao_{assinatura}.json"
+
+    manifesto = RELATORIOS / f"divisao_{assinatura}_16val_16teste.json"
 
     if manifesto.exists():
         registro = json.loads(manifesto.read_text(encoding="utf-8"))
         grupos = registro["divisao"]
         print(f"[DIVISAO] Reutilizando {manifesto.name}, semente original: {registro.get('semente', '?')}")
-        print("[DIVISAO] Alterar SEMENTE nao altera esta divisao ja existente.")
     else:
         rng = random.Random(SEMENTE)
         grupos = {nome: [] for nome in CONJUNTOS}
@@ -201,10 +203,25 @@ def divisao_pecas(pecas):
             itens = sorted((p for p in pecas if p["classe_peca"] == classe), key=lambda p: p["id"])
             rng.shuffle(itens)
             n = len(itens)
+
+            # ----------------- Separação por % -----------------
+            '''
             n_treino = min(max(1, round(n * 0.70)), n - 2)
             restante = n - n_treino
             n_val = (restante + 1) // 2 if classe == "conforme" else restante // 2
             n_val = min(max(1, n_val), restante - 1)
+            '''
+            # ---------------------------------------------------
+
+            n_val = 8
+            n_teste = 8
+            n_treino = n - n_val - n_teste
+
+            if n_treino < 1:
+                raise ValueError(
+                f"Poucas peças da classe {classe} para essa divisão."
+            )
+
             grupos["treino"].extend(p["id"] for p in itens[:n_treino])
             grupos["validacao"].extend(p["id"] for p in itens[n_treino:n_treino + n_val])
             grupos["teste"].extend(p["id"] for p in itens[n_treino + n_val:])

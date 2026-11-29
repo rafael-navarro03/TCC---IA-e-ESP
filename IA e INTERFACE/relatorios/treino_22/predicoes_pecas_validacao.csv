@@ -1,0 +1,16 @@
+﻿peca;real;prob_frente;prob_verso;prob_peca;previsto;acertou
+conforme/peca_20261103_164738_124154;conforme;0.767595;0.26742;0.767595;nao_conforme;0
+conforme/peca_20261103_165441_969032;conforme;0.110467;0.049438;0.110467;conforme;1
+conforme/peca_20261103_170152_043206;conforme;0.354438;0.300204;0.354438;conforme;1
+conforme/peca_20261103_170732_592291;conforme;0.125792;0.161513;0.161513;conforme;1
+conforme/peca_20261103_171311_135470;conforme;0.112978;0.025002;0.112978;conforme;1
+conforme/peca_20261103_171806_584746;conforme;0.044094;0.115679;0.115679;conforme;1
+conforme/peca_20261122_170301_218139;conforme;0.026281;0.322842;0.322842;conforme;1
+conforme/peca_20261122_170931_076785;conforme;0.0106;0.261328;0.261328;conforme;1
+nao_conforme/peca_20261103_161155_659798;nao_conforme;0.892338;0.805574;0.892338;nao_conforme;1
+nao_conforme/peca_20261103_161603_473673;nao_conforme;0.267651;0.372336;0.372336;conforme;0
+nao_conforme/peca_20261103_161813_815291;nao_conforme;0.843445;0.995743;0.995743;nao_conforme;1
+nao_conforme/peca_20261103_162227_975186;nao_conforme;0.94004;0.98176;0.98176;nao_conforme;1
+nao_conforme/peca_20261103_163120_417226;nao_conforme;0.631256;0.983949;0.983949;nao_conforme;1
+nao_conforme/peca_20261103_164238_731909;nao_conforme;0.839363;0.889331;0.889331;nao_conforme;1
+nao_conforme/peca_20261122_182323_331170;nao_conforme;0.501791;0.564311;0.564311;nao_conforme;1

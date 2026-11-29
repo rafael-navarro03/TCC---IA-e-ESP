@@ -1,0 +1,185 @@
+{
+  "perda": 0.29041530493850587,
+  "limiar": 0.5,
+  "imagens": {
+    "n": 32,
+    "acuracia": 0.8125,
+    "precisao_nc": 0.7647058823529411,
+    "recall_nc": 0.8666666666666667,
+    "especificidade": 0.7647058823529411,
+    "f1_nc": 0.8125,
+    "TP": 13,
+    "TN": 13,
+    "FP": 4,
+    "FN": 2,
+    "matriz": [
+      [
+        13,
+        4
+      ],
+      [
+        2,
+        13
+      ]
+    ]
+  },
+  "frente": {
+    "n": 16,
+    "acuracia": 0.75,
+    "precisao_nc": 0.7142857142857143,
+    "recall_nc": 0.7142857142857143,
+    "especificidade": 0.7777777777777778,
+    "f1_nc": 0.7142857142857143,
+    "TP": 5,
+    "TN": 7,
+    "FP": 2,
+    "FN": 2,
+    "matriz": [
+      [
+        7,
+        2
+      ],
+      [
+        2,
+        5
+      ]
+    ]
+  },
+  "verso": {
+    "n": 16,
+    "acuracia": 0.875,
+    "precisao_nc": 0.8,
+    "recall_nc": 1.0,
+    "especificidade": 0.75,
+    "f1_nc": 0.888888888888889,
+    "TP": 8,
+    "TN": 6,
+    "FP": 2,
+    "FN": 0,
+    "matriz": [
+      [
+        6,
+        2
+      ],
+      [
+        0,
+        8
+      ]
+    ]
+  },
+  "pecas": {
+    "n": 16,
+    "acuracia": 0.875,
+    "precisao_nc": 0.8,
+    "recall_nc": 1.0,
+    "especificidade": 0.75,
+    "f1_nc": 0.888888888888889,
+    "TP": 8,
+    "TN": 6,
+    "FP": 2,
+    "FN": 0,
+    "matriz": [
+      [
+        6,
+        2
+      ],
+      [
+        0,
+        8
+      ]
+    ]
+  },
+  "avaliacao_4fotos": {
+    "perda": 0.3093497514327055,
+    "limiar": 0.5,
+    "imagens": {
+      "n": 128,
+      "acuracia": 0.859375,
+      "precisao_nc": 0.828125,
+      "recall_nc": 0.8833333333333333,
+      "especificidade": 0.8382352941176471,
+      "f1_nc": 0.8548387096774193,
+      "TP": 53,
+      "TN": 57,
+      "FP": 11,
+      "FN": 7,
+      "matriz": [
+        [
+          57,
+          11
+        ],
+        [
+          7,
+          53
+        ]
+      ]
+    },
+    "frente": {
+      "n": 16,
+      "acuracia": 0.875,
+      "precisao_nc": 0.8571428571428571,
+      "recall_nc": 0.8571428571428571,
+      "especificidade": 0.8888888888888888,
+      "f1_nc": 0.8571428571428571,
+      "TP": 6,
+      "TN": 8,
+      "FP": 1,
+      "FN": 1,
+      "matriz": [
+        [
+          8,
+          1
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    "verso": {
+      "n": 16,
+      "acuracia": 0.875,
+      "precisao_nc": 0.8,
+      "recall_nc": 1.0,
+      "especificidade": 0.75,
+      "f1_nc": 0.888888888888889,
+      "TP": 8,
+      "TN": 6,
+      "FP": 2,
+      "FN": 0,
+      "matriz": [
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "pecas": {
+      "n": 16,
+      "acuracia": 0.875,
+      "precisao_nc": 0.8,
+      "recall_nc": 1.0,
+      "especificidade": 0.75,
+      "f1_nc": 0.888888888888889,
+      "TP": 8,
+      "TN": 6,
+      "FP": 2,
+      "FN": 0,
+      "matriz": [
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "faces_com_previsoes_divergentes": 6
+  }
+}
