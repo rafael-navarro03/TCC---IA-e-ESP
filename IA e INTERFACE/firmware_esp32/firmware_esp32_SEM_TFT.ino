@@ -38,8 +38,8 @@
 // REDE
 // =====================================================
 
-const char* WIFI_SSID = "Navarro";
-const char* WIFI_PASSWORD = "@16152206";
+const char* WIFI_SSID = "SUA_REDE_WIFI";
+const char* WIFI_PASSWORD = "SUA_SENHA_WIFI";
 
 // =====================================================
 // OV2640 - SUNFOUNDER
