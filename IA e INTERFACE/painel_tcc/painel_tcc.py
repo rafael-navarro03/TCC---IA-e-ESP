@@ -373,14 +373,44 @@ class Motor:
             self.tft_worker.join(timeout=2)
 
     def _estado_tft_locked(self):
-        if (
-            self.phase == "done"
-            and self.model is not None
-            and self.piece_prob is not None
-        ):
-            if self.piece_prob >= self.model.threshold:
-                return "nao_conforme"
-            return "conforme"
+        ai = self.model
+
+        if ai is None:
+            return "esperando"
+
+        # Inspeção manual: resultado final após frente e verso
+        if self.phase == "done" and self.piece_prob is not None:
+            return (
+                "nao_conforme"
+                if self.piece_prob >= ai.threshold
+                else "conforme"
+            )
+
+        # Análise contínua: usa a classificação suavizada
+        if self.phase == "continuous":
+            _, _, _, ultimo_frame = self.camera.latest(copy=False)
+
+            camera_ok = (
+                ultimo_frame > 0
+                and time.monotonic() - ultimo_frame < TIMEOUT_FRAME
+            )
+
+            peca_detectada = (
+                self.roi_mode == "manual"
+                or self.detected
+            )
+
+            leituras_suficientes = (
+                len(self.history) >= SUAVIZACAO
+                and self.smooth_prob is not None
+            )
+
+            if camera_ok and peca_detectada and leituras_suficientes:
+                return (
+                    "nao_conforme"
+                    if self.smooth_prob >= ai.threshold
+                    else "conforme"
+                )
 
         return "esperando"
 
